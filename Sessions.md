@@ -1,0 +1,88 @@
+# Sessions
+
+This page covers the session types and their options, folders and the settings they hand down, and how tabs, split view, tiling and workspaces work.
+
+## Session types
+
+Open the editor with **Ctrl+Shift+N** (new) or right-click a session in the tree, **Edit session**. The type list on the left shows:
+
+| Type | What it is | Main options |
+|---|---|---|
+| **SSH** | Secure shell with file browser | Remote host, User name, Port, Login from the vault, Network, Private key file, Run this command after login, Remote files when this session connects (Same as Settings, Show, Don't show) |
+| **Telnet** | Unencrypted terminal | Remote host, User name, Port, Login from the vault, Network. With a user name, Cablebag answers the login and password prompts by itself; without one you log in by hand |
+| **Serial** | COM port of a switch or other device | COM port (with Refresh), Speed (baud), Data bits, Parity, Stop bits, Flow control. Most switch and router consoles use 9600, 8, none, 1, none |
+| **Local shell** | PowerShell, cmd, Git Bash | Shell, Start folder, Run these commands at start |
+| **WSL** | Linux distribution on this PC | Distribution, User name, Start folder |
+| **RDP** | Windows remote desktop | Remote host, User name, Port, Login from the vault, Network, and the folded parts below |
+| **VNC** | Remote screen | Remote host, Port, Login from the vault, Network, View only (no keyboard or mouse), Copy the remote clipboard to this PC |
+| **SFTP** | Remote files only | Remote host, User name, Port, Login from the vault, Network, Private key file |
+| **FTP** | File transfer, with optional TLS | Remote host, User name, Port, Login from the vault, Encryption (None, TLS after connecting, TLS from the start), Accept a certificate no authority vouches for. Without a user name Cablebag logs in as anonymous |
+| **Browser** | Web page in a tab | Web address, Network |
+| **File or folder** | Open a path or link | File, folder or link; opens with the program Windows uses for it |
+
+Mosh, Rsh, XDMCP and AWS S3 appear only for sessions imported from MobaXterm; Cablebag cannot open them yet and says so in the editor. X11 forwarding is shown under SSH options but is not available yet.
+
+### The folded parts
+
+- **SSH options and jump hosts** (SSH): Compress traffic, Keep the connection alive when idle, Forward your SSH agent (only to servers you trust; off by default), Stay logged in after the command ends, Terminal type reported to the server, and **Jump hosts**: one or more SSH gateways in order, each with host, user, port and an optional key file.
+- **Screen, sharing and Remote Desktop options** (RDP): Screen size (Fit to the tab, or a fixed size), Colours, Sound; what to share with the remote computer (Clipboard, Drives, Printers, Smart cards, Serial ports, Microphone); connection options (Send Windows key combinations to the remote computer, Connect to the admin console, Network level authentication (CredSSP), Reconnect automatically after a network drop, Restricted admin mode, Remote Credential Guard, Scale the remote screen instead of resizing it, Show the remote wallpaper); Start this program instead of the desktop.
+- **Gateways** (RDP and VNC): a **Remote Desktop Gateway** (RDP only: Gateway server, Use it, Log in to the gateway) and an **SSH gateway** (SSH server, User, Port, SSH key file for the gateway): Cablebag forwards the connection over SSH.
+- **Notes, tab colour and word colours**: Notes, Colour words in the output (the highlighting set for this session) and Tab colour.
+- **What the assistant remembers about it** (saved sessions only): the assistant's notes on this server, with edit and forget. See [[Assistant|Assistant]].
+
+The **Network** field is where a session chooses a WireGuard network; see [[WireGuard per session|WireGuard-per-session]].
+
+### Logging in
+
+Cablebag tries, in this order: keys from an SSH agent (PuTTY Pageant or the Windows OpenSSH agent, if switched on under Settings, SSH), the session's key file, then a password. A password comes from the vault item linked under **Login from the vault**, from Saved passwords on this PC, or is asked once; see [[Vault and passwords|Vault-and-passwords]].
+
+When an SSH connection drops (sleep, a network change, a VPN that goes away), Cablebag connects again by itself in the same terminal, after 2, 5, 10, 20 and 30 seconds and then every 30 seconds for up to ten minutes. Esc stops it. Pressing **R** in an ended terminal connects again at once. Settings, SSH, **Connect again by itself** switches this off.
+
+## Folders
+
+Right-click in the tree for **New folder**, or on a folder for **New session here**. A folder's right-click menu also has **Open all sessions in this folder**, **Run a command on all its servers** (see [[Tools|Tools]]), **Rename folder**, **Folder settings**, **Protect from the assistant**, **Check which hosts answer** and **Delete folder**.
+
+### Folder settings
+
+Right-click a folder and choose **Folder settings (user, key, vault login, jump host)**. What you fill in there is used by every session in the folder and its subfolders that has no value of its own:
+
+- **User name**
+- **Private key file (SSH)**
+- **Login from the vault**
+- **Network (SSH, RDP, VNC, telnet, web)**: a WireGuard network
+- **Jump hosts (SSH)**
+- **Tab colour**
+
+A subfolder can set its own values, which win over the folder above. A session's editor shows what it gets from the folder ("From the folder: ..."); fill in the field in the session to use something else. For Network, a session or subfolder can also choose **Directly from this PC** to leave a folder's network.
+
+Folder settings travel with [[Sync|Sync]].
+
+### Which hosts answer
+
+Settings, General, **Which hosts answer** puts a dot on each session in the tree. Only sessions in open folders are checked, and not those behind a jump host or gateway, nor sessions that go through a WireGuard network. **How to check** chooses between ping first or always the port; **Check every** sets the interval in seconds.
+
+## Tabs
+
+- **Ctrl+Tab** and **Ctrl+Shift+Tab** go to the next and previous tab; **Ctrl+Shift+W** closes the tab; **Ctrl+Shift+D** opens the same session again in a new tab.
+- The + button opens a new local terminal (**Ctrl+Shift+T**); its menu offers New session, Add a Proxmox server, the local shells, the tools and Save the open tabs as a workspace.
+- Right-click a tab for **Rename tab**, **Set tab colour**, **Duplicate tab**, **Reconnect**, **Save terminal output**, **Copy all terminal output**, **Record a macro in this terminal**, and Close tab, Close tabs to the left, Close tabs to the right, Close all other tabs and Close all tabs.
+- A tab with unsaved changes (the editor) shows a dot and asks before it closes. Settings, General, **Ask before closing** asks before Cablebag closes while sessions are still connected.
+
+## Split view and tiling
+
+The layout button in the tab bar (its tooltip says the current layout) offers two ways to see more than one thing at once:
+
+- **Split view** for terminals: **Two terminals side by side**, **Two terminals above each other**, **Four terminals**, or back to **One tab at a time**.
+- **Tiling** for every open tab: **Tile all tabs**, then **Arrange as a grid**, **Arrange side by side**, **Arrange above each other**, **Main pane with the others beside it**, and **Equal sizes for all panes**.
+
+While tiling, the keyboard does the rest: **Ctrl+Alt+arrow** goes to the pane in that direction, **Ctrl+Alt+Shift+arrow** moves the pane there, **Ctrl+Alt+Enter** lets the pane fill the area or goes back to the tiles, **Ctrl+Alt+plus** and **Ctrl+Alt+minus** resize it, **Ctrl+Alt+0** makes all panes the same size, **Ctrl+Alt+R** turns the split, and **Ctrl+Alt+M** makes it the main pane. The same actions are in the search box (type `>`).
+
+## Workspaces and the tabs from last time
+
+A workspace is a named set of tabs, for example everything for one customer. Choose **Save the open tabs as a workspace** on Home, in the + menu or in the search box. Workspaces are listed on Home; click one to open its tabs in one go, or use the X to remove it. Workspaces travel with [[Sync|Sync]].
+
+Cablebag also remembers the tabs that were open when it closed. Settings, General, **Tabs from last time** chooses what happens: **Offer them on Home** (one click opens them again), **Open them at the start**, or **Don't offer them**.
+
+## Terminal settings
+
+Settings, Terminal sets the font, size (also Ctrl+plus and Ctrl+minus), colour scheme, cursor, scrollback and copy and paste behaviour (Copy as soon as text is selected, Paste with the right mouse button, Ask before pasting several lines). Settings, Highlighting colours words such as error and warning in output, with your own word lists; Settings, Logging writes every terminal to a file in a folder of your choice.

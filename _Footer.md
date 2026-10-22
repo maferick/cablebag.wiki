@@ -1,0 +1,1 @@
+[Releases](https://github.com/maferick/cablebag/releases) · [Discussions](https://github.com/maferick/cablebag/discussions) · [Issues](https://github.com/maferick/cablebag/issues) · [Licence](https://github.com/maferick/cablebag/blob/main/LICENSE) · Cablebag is free to use, Windows 10 and 11 only.

@@ -22,7 +22,7 @@ Each message shows what went with it under **Screen sent with it** or **Picture 
 
 ## Working on a server by itself
 
-In an SSH tab, or in the console tab of a Proxmox VM or container, the assistant investigates by itself with commands that only read: status, logs, disk space, container lists. In a VM it goes through the QEMU guest agent (PowerShell on Windows); in a container through `pct exec` on the node over SSH. Everything in a guest runs as root, so the first command asks once.
+In an SSH tab, or in the console tab of a Proxmox VM or container, the assistant investigates by itself with commands that only read: status, logs, disk space, container lists. In a VM it goes through the QEMU guest agent (PowerShell on Windows); in a container through `pct exec` on the node over SSH. Everything in a guest runs as root, so the first command asks once. In a [[PowerShell remoting|PowerShell-remoting]] tab it runs PowerShell on the Windows server as the login the tab connected with; there is no root step there.
 
 Cablebag classifies every command, not the AI. Commands that write files, run commands inside commands or cannot be checked count as changes. PowerShell is judged as PowerShell: `Get-`, `Select-` and the like read, `Set-` and `Stop-` change, `Restart-Computer`, `Format-Volume`, `Clear-Disk` and `Remove-Item -Recurse` are dangerous.
 

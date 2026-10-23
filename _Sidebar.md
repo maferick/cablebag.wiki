@@ -4,16 +4,20 @@
 - [[Getting started|Getting-started]]
 - [[Sessions|Sessions]]
 - [[Keyboard shortcuts|Keyboard-shortcuts]]
+- [[Accessibility|Accessibility]]
 - [[Importing from other tools|Importing-from-other-tools]]
 
 **Networks and servers**
 - [[WireGuard per session|WireGuard-per-session]]
+- [[PowerShell remoting|PowerShell-remoting]]
+- [[X11|X11]]
 - [[Proxmox|Proxmox]]
 - [[Remote files and editing|Remote-files-and-editing]]
 - [[Tools|Tools]]
 
 **Your data**
-- [[Vault and passwords|Vault-and-passwords]]
+- [[Credential sources|Credential-sources]]
+- [[CyberArk PSM|CyberArk-PSM]]
 - [[Sync|Sync]]
 
 **Assistant**

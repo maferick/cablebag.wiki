@@ -4,11 +4,11 @@ This page covers keeping the same sessions on every PC through a private git rep
 
 ## What syncs
 
-Folders and their folder settings, sessions, macros, SSH tunnels, Proxmox servers, WireGuard networks, workspaces and the assistant's memory. The repository keeps the history of every change.
+Folders and their folder settings, sessions, macros, SSH tunnels, Proxmox servers, WireGuard networks, credential sources (their names, servers, accounts and options, never their secrets), workspaces and the assistant's memory. The repository keeps the history of every change.
 
 ## What never syncs
 
-Passwords, private keys and token secrets: the logins kept on this PC, the Proxmox token secret, WireGuard private and preshared keys, and the access token for the repository itself. They stay in your vault or encrypted on each PC. Settings, AI hosts, trusted servers and the assistant's log of what was sent also stay on the PC.
+Passwords, private keys and token secrets: the logins kept on this PC, the Proxmox token secret, WireGuard private and preshared keys, the access token for the repository itself, and what a credential source keeps on this PC (vault keys, sign-in tokens) or hands out. They stay in your credential sources or encrypted on each PC. Settings, AI hosts, trusted servers and the assistant's log of what was sent also stay on the PC.
 
 ## Setting it up
 
@@ -16,7 +16,7 @@ Settings, **Sync (Git)**:
 
 1. **Git server**: **Gitea or Forgejo**, **GitHub**, **GitLab**, or **Find out from the address**. For any other git server choose **Any other git repository (uses git on this PC)**: Cablebag then uses the git program and the sign-in it already has (Git Credential Manager or an SSH key), and the repository has to exist.
 2. **Server address** (for example `https://gitea.example.com` or `https://github.com`) and **Repository** as `owner/cablebag-sessions`. Cablebag creates it as a private repository when it does not exist. For plain git, give the **Repository address** instead.
-3. **Access token** with read and write on repositories (GitHub: a fine-grained token with Contents; GitLab: the api scope): **From a Vaultwarden item (password = token)**, or **Type it here, kept encrypted on this PC**.
+3. **Access token** with read and write on repositories (GitHub: a fine-grained token with Contents; GitLab: the api scope): **From a credential source (password = token)**, or **Type it here, kept encrypted on this PC**.
 4. **Encryption of the files in the repository**, see below.
 5. **Sync by itself: when Cablebag starts, a few seconds after a change, and every five minutes**, or sync by hand.
 6. **Save and sync now**. **Open the repository** opens it in your browser.
@@ -25,7 +25,7 @@ Do the same on each PC, with the same repository and the same encryption choice.
 
 ## Encryption
 
-- **Encrypted with a key from your vault**: the key is derived from your Vaultwarden account, so it is the same on every PC that unlocks that vault. The key never leaves Cablebag and the vault server does not know it. The vault has to be set up first.
+- **Encrypted with a key from your vault**: the key is derived from your Vaultwarden or Bitwarden account, so it is the same on every PC that unlocks that vault. The key never leaves Cablebag and the vault server does not know it. A Vaultwarden source has to be set up first; with more than one, **The vault whose key it is (choose the same one on every PC)** picks which.
 - **Encrypted with a passphrase**: type the same passphrase (at least 8 characters) on every PC. Without it nobody can read the files, you neither, so keep it in the vault.
 - **Not encrypted**: anyone who can read the repository sees your hosts, user names and folders.
 

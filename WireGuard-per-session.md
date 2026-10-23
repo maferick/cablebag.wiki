@@ -20,7 +20,7 @@ Open a session's editor (or a folder's **Folder settings**) and look at **Networ
 
 A folder's network applies to all its sessions and subfolders. A session or subfolder can still pick another network, or **Directly from this PC** to leave the tunnel. The session editor shows "From the folder: WireGuard network ..." when the choice comes from a folder.
 
-Network is offered for SSH, SFTP, RDP, VNC, Telnet and Browser sessions, and for Proxmox servers (Settings, Proxmox).
+Network is offered for SSH, SFTP, RDP, VNC, Telnet, PowerShell remoting and Browser sessions, and for Proxmox servers (Settings, Proxmox).
 
 ### The fields of a network
 
@@ -31,7 +31,7 @@ The editor (**New WireGuard network**, or Edit) has:
 - **Address of this side in the tunnel**: `10.8.0.2/32`, the address the server gave you.
 - **Public key of the server**.
 - **Private key of this side**: from the `[Interface]` part of the `.conf`, kept in Cablebag's vault. Leave it empty on Edit to keep the key Cablebag has.
-- **Or the private key from the vault (the item's password)**: a Vaultwarden item whose password is the private key. **Show the public key of the key in the vault** displays the matching public key; **Read the key in the vault again** refreshes it after the item changed there.
+- **Or the private key from the vault (the item's password)**: a login from one of your credential sources (usually a Vaultwarden item) whose password is the private key. **Show the public key of the key in the vault** displays the matching public key; **Read the key in the vault again** refreshes it after the item changed there.
 - **DNS servers in the tunnel**: optional, see below.
 - **Keepalive (s)** and **MTU** (1420 when empty).
 - **Networks behind the server (shown only)**: the allowed IPs, shown on the Tunnels page for your information. A session that chooses the network sends all of its traffic through it, whatever the address.
@@ -57,12 +57,13 @@ Everything the session itself does:
 
 - **SSH**, including the remote files pane, the editor, the assistant's commands, Run on many servers and the SSH key generator's **Add to the server**, all for a session that chose the network. Jump hosts go through it too.
 - **SFTP**, **RDP**, **VNC** and **Telnet** sessions.
+- **PowerShell remoting** sessions, with limits: use **HTTPS (port 5986)**, because Windows only sends the login over HTTP to servers on its trusted hosts list and the tunnel's local address is not on it; Kerberos cannot work through the tunnel and is refused up front; and the remote prompt reads `[127.0.0.1]:`, the address PowerShell connected to. Cablebag checks the server's certificate against its real name through the tunnel, and Windows checks who issued it. See [[PowerShell remoting|PowerShell-remoting]].
 - **Browser** sessions: the page gets an internal proxy that only that tab uses, so every address, including local ones, goes through the tunnel, and WebRTC cannot show the page this PC's own address. Each WireGuard network keeps its own cookies, which are removed with the network.
 - **Proxmox servers** that chose a network under Settings, Proxmox: the API, the machines list, start and stop, snapshots, the console, the node shell, the SSH and RDP sessions Cablebag opens for its machines, and the Proxmox web interface in a Cablebag tab. See [[Proxmox|Proxmox]].
 
 ## What does not
 
-- Windows itself and every other program on the PC. Cablebag creates no adapter and adds no route.
+- Windows itself and every other program on the PC. Cablebag creates no adapter and adds no route. The ports Cablebag opens on this PC for a network (the web proxy of a Browser tab, and the local forwards behind Remote Desktop, VNC, Telnet and PowerShell remoting) let in Cablebag's own programs only: another program that tries them is refused, so nothing else on the PC can slip into the customer's network through an open tab. Programs started from one of Cablebag's own local terminal tabs count as Cablebag's.
 - The dots under **Which hosts answer**: a session that goes through a WireGuard network gets no dot, because checked from this PC the address means something else, possibly a machine on your own network.
 - The **Network scanner**, **Port scanner**, **Open ports on this PC** and **Wake on LAN** tools work on this PC's own network.
 - The SSH port forwards on the Tunnels page connect to their SSH server directly from this PC.
@@ -79,7 +80,7 @@ The status line of a network shows a warning when the WireGuard app on this PC h
 
 ## Keys, the vault and sync
 
-Private keys and preshared keys live in Cablebag's encrypted vault on this PC (see [[Vault and passwords|Vault-and-passwords]]), or come from a Vaultwarden item. WireGuard networks travel with [[Sync|Sync]]; their keys do not. On another PC, open the network, give it the key again (or link the same Vaultwarden item), and it works there too.
+Private keys and preshared keys live in Cablebag's encrypted vault on this PC (see [[Credential sources|Credential-sources]]), or come from a login in one of your credential sources. WireGuard networks travel with [[Sync|Sync]]; their keys do not. On another PC, open the network, give it the key again (or link the same login), and it works there too.
 
 ## When it does not answer
 

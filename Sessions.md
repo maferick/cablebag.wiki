@@ -8,33 +8,37 @@ Open the editor with **Ctrl+Shift+N** (new) or right-click a session in the tree
 
 | Type | What it is | Main options |
 |---|---|---|
-| **SSH** | Secure shell with file browser | Remote host, User name, Port, Login from the vault, Network, Private key file, Run this command after login, Remote files when this session connects (Same as Settings, Show, Don't show) |
+| **SSH** | Secure shell with file browser | Remote host, User name, Port, Login from the vault, CyberArk PSM, Network, Private key file, Run this command after login, Remote files when this session connects (Same as Settings, Show, Don't show) |
+| **PowerShell remoting** | Remote PowerShell on a Windows server | Remote host, User name (empty: your Windows login), Port, Connection (HTTP (port 5985) or HTTPS (port 5986)), Log in with (Negotiate (the usual choice), Kerberos only, CredSSP, Basic (HTTPS only)), Accept any certificate, Login from the vault, Network. See [[PowerShell remoting|PowerShell-remoting]] |
 | **Telnet** | Unencrypted terminal | Remote host, User name, Port, Login from the vault, Network. With a user name, Cablebag answers the login and password prompts by itself; without one you log in by hand |
 | **Serial** | COM port of a switch or other device | COM port (with Refresh), Speed (baud), Data bits, Parity, Stop bits, Flow control. Most switch and router consoles use 9600, 8, none, 1, none |
 | **Local shell** | PowerShell, cmd, Git Bash | Shell, Start folder, Run these commands at start |
 | **WSL** | Linux distribution on this PC | Distribution, User name, Start folder |
-| **RDP** | Windows remote desktop | Remote host, User name, Port, Login from the vault, Network, and the folded parts below |
+| **RDP** | Windows remote desktop | Remote host, User name, Port, Login from the vault, CyberArk PSM, Network, and the folded parts below |
 | **VNC** | Remote screen | Remote host, Port, Login from the vault, Network, View only (no keyboard or mouse), Copy the remote clipboard to this PC |
-| **SFTP** | Remote files only | Remote host, User name, Port, Login from the vault, Network, Private key file |
+| **SFTP** | Remote files only | Remote host, User name, Port, Login from the vault, CyberArk PSM, Network, Private key file |
 | **FTP** | File transfer, with optional TLS | Remote host, User name, Port, Login from the vault, Encryption (None, TLS after connecting, TLS from the start), Accept a certificate no authority vouches for. Without a user name Cablebag logs in as anonymous |
 | **Browser** | Web page in a tab | Web address, Network |
 | **File or folder** | Open a path or link | File, folder or link; opens with the program Windows uses for it |
 
-Mosh, Rsh, XDMCP and AWS S3 appear only for sessions imported from MobaXterm; Cablebag cannot open them yet and says so in the editor. X11 forwarding is shown under SSH options but is not available yet.
+Mosh, Rsh, XDMCP and AWS S3 appear only for sessions imported from MobaXterm; Cablebag cannot open them yet and says so in the editor.
+
+The **CyberArk PSM** field (SSH, SFTP and RDP) connects through CyberArk's session manager instead of directly; it appears once you have a CyberArk source. See [[CyberArk PSM|CyberArk-PSM]].
 
 ### The folded parts
 
-- **SSH options and jump hosts** (SSH): Compress traffic, Keep the connection alive when idle, Forward your SSH agent (only to servers you trust; off by default), Stay logged in after the command ends, Terminal type reported to the server, and **Jump hosts**: one or more SSH gateways in order, each with host, user, port and an optional key file.
+- **SSH options and jump hosts** (SSH): Compress traffic, Keep the connection alive when idle, Forward your SSH agent (only to servers you trust; off by default), Stay logged in after the command ends, **Show Linux windows on this PC (X11)** (see [[X11|X11]]), Terminal type reported to the server, and **Jump hosts**: one or more SSH gateways in order, each with host, user, port and an optional key file.
+- **PowerShell remoting options** (PowerShell remoting): **Endpoint on the server**, for a restricted endpoint (Just Enough Administration) or PowerShell 7 on the server; and, when the session goes through a WireGuard network, a note on its limits. See [[PowerShell remoting|PowerShell-remoting]].
 - **Screen, sharing and Remote Desktop options** (RDP): Screen size (Fit to the tab, or a fixed size), Colours, Sound; what to share with the remote computer (Clipboard, Drives, Printers, Smart cards, Serial ports, Microphone); connection options (Send Windows key combinations to the remote computer, Connect to the admin console, Network level authentication (CredSSP), Reconnect automatically after a network drop, Restricted admin mode, Remote Credential Guard, Scale the remote screen instead of resizing it, Show the remote wallpaper); Start this program instead of the desktop.
 - **Gateways** (RDP and VNC): a **Remote Desktop Gateway** (RDP only: Gateway server, Use it, Log in to the gateway) and an **SSH gateway** (SSH server, User, Port, SSH key file for the gateway): Cablebag forwards the connection over SSH.
 - **Notes, tab colour and word colours**: Notes, Colour words in the output (the highlighting set for this session) and Tab colour.
 - **What the assistant remembers about it** (saved sessions only): the assistant's notes on this server, with edit and forget. See [[Assistant|Assistant]].
 
-The **Network** field is where a session chooses a WireGuard network; see [[WireGuard per session|WireGuard-per-session]].
+The **Network** field is where a session chooses a WireGuard network; see [[WireGuard per session|WireGuard-per-session]]. PowerShell remoting sessions can use one too, with limits that page explains.
 
 ### Logging in
 
-Cablebag tries, in this order: keys from an SSH agent (PuTTY Pageant or the Windows OpenSSH agent, if switched on under Settings, SSH), the session's key file, then a password. A password comes from the vault item linked under **Login from the vault**, from Saved passwords on this PC, or is asked once; see [[Vault and passwords|Vault-and-passwords]].
+Cablebag tries, in this order: keys from an SSH agent (PuTTY Pageant or the Windows OpenSSH agent, if switched on under Settings, SSH), a key from CyberArk for a session through PSM for SSH, the session's key file, then a password. A password comes from the login linked under **Login from the vault**, from Saved passwords on this PC, from a login in an open credential source that fits the host, or is asked once; see [[Credential sources|Credential-sources]].
 
 When an SSH connection drops (sleep, a network change, a VPN that goes away), Cablebag connects again by itself in the same terminal, after 2, 5, 10, 20 and 30 seconds and then every 30 seconds for up to ten minutes. Esc stops it. Pressing **R** in an ended terminal connects again at once. Settings, SSH, **Connect again by itself** switches this off.
 
@@ -49,8 +53,10 @@ Right-click a folder and choose **Folder settings (user, key, vault login, jump 
 - **User name**
 - **Private key file (SSH)**
 - **Login from the vault**
-- **Network (SSH, RDP, VNC, telnet, web)**: a WireGuard network
+- **CyberArk PSM (SSH, SFTP, RDP)**: connect through CyberArk's session manager; see [[CyberArk PSM|CyberArk-PSM]]
+- **Network (SSH, RDP, VNC, telnet, PowerShell remoting, web)**: a WireGuard network
 - **Jump hosts (SSH)**
+- **Show Linux windows on this PC (X11, SSH)**; see [[X11|X11]]
 - **Tab colour**
 
 A subfolder can set its own values, which win over the folder above. A session's editor shows what it gets from the folder ("From the folder: ..."); fill in the field in the session to use something else. For Network, a session or subfolder can also choose **Directly from this PC** to leave a folder's network.

@@ -9,7 +9,7 @@ Settings, Proxmox, **Add a Proxmox server** (also from New session under Source,
 - **Address**: `pve.lan` or `https://10.0.0.5:8006`.
 - **Name in the tree**.
 - **Network (the server, and the sessions of its guests)**: a WireGuard network, if the server is only reachable through one. See below.
-- **API token**: either **From a Vaultwarden item (user name = token ID, password = secret)** or **Type it here, kept encrypted on this PC**, with **Token ID** (`root@pam!cablebag`) and **Secret**.
+- **API token**: either **From a credential source (user name = token ID, password = secret)**, a login in one of your [[Credential sources|Credential-sources]], or **Type it here, kept encrypted on this PC**, with **Token ID** (`root@pam!cablebag`) and **Secret**.
 - **Opening a guest**: **SSH user** (root by default), **SSH key file (optional)** and **RDP user (optional)**, used for the sessions Cablebag opens for the machines.
 
 **Save and test** connects and reports how many virtual machines and containers it sees. When the server's certificate is not signed by a known authority, Cablebag asks you to trust it once and then shows the fingerprint under **Trusted certificate**.

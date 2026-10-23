@@ -43,7 +43,7 @@ Sends the wake-up packet a sleeping or switched-off computer listens for, if its
 
 ## SSH key generator
 
-Creates a key pair, saves it and puts it on a server in one step. See [[Vault and passwords|Vault-and-passwords]].
+Creates a key pair, saves it and puts it on a server in one step. See [[Credential sources|Credential-sources]].
 
 ## Macros
 

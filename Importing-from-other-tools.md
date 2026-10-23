@@ -14,7 +14,7 @@ Each source gets its own folder in the tree. Importing again updates those sessi
 
 | Source | Where Cablebag looks | What comes along |
 |---|---|---|
-| **MobaXterm** | `MobaXterm.ini` in `%APPDATA%\MobaXterm` or `Documents\MobaXterm`, found by itself; or choose a `.mxtsessions` export (or another `.ini`) | Sessions with their folders: SSH (user, port, key file, command, compression, one jump host), Telnet, RDP (with an SSH gateway), VNC, SFTP (key file), FTP, serial (port and speed), local shells, WSL (distribution), web pages, files and folders, and the comment. Mosh, Rsh, XDMCP and S3 sessions are saved but cannot be opened yet |
+| **MobaXterm** | `MobaXterm.ini` in `%APPDATA%\MobaXterm` or `Documents\MobaXterm`, found by itself; or choose a `.mxtsessions` export (or another `.ini`) | Sessions with their folders: SSH (user, port, key file, command, compression, one jump host, and X11 when it was switched on there; see [[X11|X11]]), Telnet, RDP (with an SSH gateway), VNC, SFTP (key file), FTP, serial (port and speed), local shells, WSL (distribution), web pages, files and folders, and the comment. Mosh, Rsh, XDMCP and S3 sessions are saved but cannot be opened yet |
 | **PuTTY** | Saved sessions in the registry | SSH, Telnet and serial sessions with host, port, user name, key file, compression and remote command. Raw and rlogin sessions are left out |
 | **KiTTY** | Saved sessions in the registry | The same as PuTTY |
 | **WinSCP** | The registry, or `WinSCP.ini` next to the program or in `%APPDATA%` | Sites with their folders: SFTP, SCP (as SFTP) and FTP, with host, port, user name and the FTP encryption choice |
@@ -23,5 +23,5 @@ Each source gets its own folder in the tree. Importing again updates those sessi
 
 ## What does not come along
 
-- **Passwords.** Cablebag does not decode passwords out of other programs' files or registry entries. It finds them in your vault when a vault item matches, or asks once and can remember the answer on this PC. See [[Vault and passwords|Vault-and-passwords]].
+- **Passwords.** Cablebag does not decode passwords out of other programs' files or registry entries. It finds them in your credential sources when a login matches, or asks once and can remember the answer on this PC. See [[Credential sources|Credential-sources]].
 - Settings the session editor has no place for yet. For MobaXterm, everything a session line said is kept with the session, so nothing is lost when a later version can use it.

@@ -3,6 +3,7 @@
 **Start**
 - [[Getting started|Getting-started]]
 - [[Sessions|Sessions]]
+- [[Web tabs|Web-tabs]]
 - [[Keyboard shortcuts|Keyboard-shortcuts]]
 - [[Accessibility|Accessibility]]
 - [[Importing from other tools|Importing-from-other-tools]]

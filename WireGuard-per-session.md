@@ -20,7 +20,7 @@ Open a session's editor (or a folder's **Folder settings**) and look at **Networ
 
 A folder's network applies to all its sessions and subfolders. A session or subfolder can still pick another network, or **Directly from this PC** to leave the tunnel. The session editor shows "From the folder: WireGuard network ..." when the choice comes from a folder.
 
-Network is offered for SSH, SFTP, RDP, VNC, Telnet, PowerShell remoting and Browser sessions, and for Proxmox servers (Settings, Proxmox).
+Network is offered for SSH, SFTP, RDP, VNC, Telnet, PowerShell remoting and Browser sessions, and for Proxmox servers (Settings, Proxmox servers).
 
 ### The fields of a network
 
@@ -59,7 +59,7 @@ Everything the session itself does:
 - **SFTP**, **RDP**, **VNC** and **Telnet** sessions.
 - **PowerShell remoting** sessions, with limits: use **HTTPS (port 5986)**, because Windows only sends the login over HTTP to servers on its trusted hosts list and the tunnel's local address is not on it; Kerberos cannot work through the tunnel and is refused up front; and the remote prompt reads `[127.0.0.1]:`, the address PowerShell connected to. Cablebag checks the server's certificate against its real name through the tunnel, and Windows checks who issued it. See [[PowerShell remoting|PowerShell-remoting]].
 - **Browser** sessions: the page gets an internal proxy that only that tab uses, so every address, including local ones, goes through the tunnel, and WebRTC cannot show the page this PC's own address. Each WireGuard network keeps its own cookies, which are removed with the network.
-- **Proxmox servers** that chose a network under Settings, Proxmox: the API, the machines list, start and stop, snapshots, the console, the node shell, the SSH and RDP sessions Cablebag opens for its machines, and the Proxmox web interface in a Cablebag tab. See [[Proxmox|Proxmox]].
+- **Proxmox servers** that chose a network under Settings, Proxmox servers: the API, the machines list, start and stop, snapshots, the console, the node shell, the SSH and RDP sessions Cablebag opens for its machines, and the Proxmox web interface in a Cablebag tab. See [[Proxmox|Proxmox]].
 
 ## What does not
 

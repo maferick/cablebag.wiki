@@ -4,7 +4,7 @@ This page shows how to add a Proxmox server with an API token, what the token ne
 
 ## Adding a server
 
-Settings, Proxmox, **Add a Proxmox server** (also from New session under Source, or a right-click in the tree, **Add a Proxmox server**). Fill in:
+Settings, Proxmox servers, **Add a Proxmox server** (also from New session under Source, or a right-click in the tree, **Add a Proxmox server**). Fill in:
 
 - **Address**: `pve.lan` or `https://10.0.0.5:8006`.
 - **Name in the tree**.
@@ -14,7 +14,7 @@ Settings, Proxmox, **Add a Proxmox server** (also from New session under Source,
 
 **Save and test** connects and reports how many virtual machines and containers it sees. When the server's certificate is not signed by a known authority, Cablebag asks you to trust it once and then shows the fingerprint under **Trusted certificate**.
 
-To remove a server, Settings, Proxmox, the bin icon next to it: its guests leave the tree; nothing changes on the server.
+To remove a server, Settings, Proxmox servers, the bin icon next to it: its guests leave the tree; nothing changes on the server.
 
 ## The API token and its roles
 

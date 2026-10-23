@@ -4,7 +4,7 @@ This page lists what Cablebag can import from other programs and files, and what
 
 ## How to import
 
-Settings, General, **Import sessions...**, or type Import sessions in the search box (Ctrl+K). The tree also offers **Import sessions** while it is empty.
+**Import sessions...** in the + menu next to the tabs, or type Import sessions in the search box (Ctrl+K). The tree also offers **Import sessions** while it is empty, and the Web view **Import bookmarks**.
 
 The window lists every source, with how many sessions were found on this PC, or "none on this PC". File sources have a **Choose** button. Pick a source and click **Import from ...**.
 
@@ -20,6 +20,8 @@ Each source gets its own folder in the tree. Importing again updates those sessi
 | **WinSCP** | The registry, or `WinSCP.ini` next to the program or in `%APPDATA%` | Sites with their folders: SFTP, SCP (as SFTP) and FTP, with host, port, user name and the FTP encryption choice |
 | **OpenSSH config** | `~/.ssh/config` | The `Host` entries with HostName, User, Port, IdentityFile and the first ProxyJump as a jump host. Entries with wildcards are skipped |
 | **Remote Desktop files** | One or more `.rdp` files you choose | One RDP session per file, named after the file, with the address, port and user name |
+| **Chrome bookmarks**, **Edge bookmarks** | The bookmarks of every Chrome or Edge profile on this PC, including the ones Chrome keeps with your Google account | Web sessions (http and https addresses) in their bookmark folders; with more than one browser profile, a folder per profile. In the Web view, Chrome's own "Bookmarks bar" level is left out. See [[Web tabs|Web-tabs]] |
+| **Firefox bookmarks** | `places.sqlite` of every Firefox profile, read from a copy so Firefox can stay open | The same as Chrome |
 
 ## What does not come along
 

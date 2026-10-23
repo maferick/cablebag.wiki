@@ -1,6 +1,6 @@
 # Credential sources
 
-This page explains where a login can come from: one or more credential sources (Vaultwarden or Bitwarden vaults, CyberArk, Delinea Secret Server), or Cablebag's own saved passwords on this PC. It also covers the login picker, what syncs and what never does, key passphrases, trusted servers, the SSH key generator and backup.
+This page explains where a login can come from: one or more credential sources (Vaultwarden or Bitwarden vaults, CyberArk, Delinea Secret Server, Proton Pass), or Cablebag's own saved passwords on this PC. It also covers the login picker, what syncs and what never does, key passphrases, trusted servers, the SSH key generator and backup.
 
 Before version 0.16.0 this page was called Vault and passwords, and Cablebag knew one Vaultwarden. Your existing vault became the first source, named **Vaultwarden**, by itself: nothing to set up again, and every login already linked keeps working.
 
@@ -15,11 +15,11 @@ Settings, **Credential sources** lists your sources under **Sources**. Each row 
 
 Logins you have checked out (CyberArk and Secret Server, see below) appear as rows of their own, **Checked out: ...**, with a **Check in** button.
 
-**Add a source** offers **Vaultwarden or Bitwarden**, **CyberArk (Privilege Cloud or PVWA)** and **Delinea Secret Server**. Every source gets a **Name**, such as Work or Home; it is how the source shows in lists.
+**Add a source** offers **Vaultwarden or Bitwarden**, **CyberArk (Privilege Cloud or PVWA)**, **Delinea Secret Server** and **Proton Pass**. Every source gets a **Name**, such as Work or Home; it is how the source shows in lists.
 
-### Opening after Cablebag starts
+### At start
 
-**Vaults and sign-ins this PC may keep** applies to every source that can keep its sign-in:
+**Remember the unlock on this PC** applies to every source that can keep its sign-in:
 
 - **Windows Hello (PIN, fingerprint or face)**: this PC keeps the vault key or sign-in, readable only by your Windows account; Windows Hello confirms it is you once per start. The entry says "not set up here" when Windows Hello is not set up on this PC.
 - **Without asking**: the key or sign-in is kept and used without a prompt, so anyone using your Windows account can open the sources.
@@ -71,11 +71,22 @@ A Secret Server source reads secrets from Secret Server on your own server or Se
   - **A Delinea Platform service user**: the **Delinea Platform address** (such as `https://tenant.delinea.app`) and the **Service user**; the Secret Server address is then the one the Delinea Platform shows under Settings, Secret Server Connection.
 - **Ticket system number**: only when Secret Server checks ticket numbers against more than one ticket system.
 
-**Sign in** asks for the password (and the two-factor code). The password is used once and never kept. Secret Server can keep you signed in with a refresh token; Cablebag keeps that token on this PC, encrypted, only when Vaults and sign-ins this PC may keep allows it, and with Windows Hello it confirms it is you before using it. Signing out ends the session on the server.
+**Sign in** asks for the password (and the two-factor code). The password is used once and never kept. Secret Server can keep you signed in with a refresh token; Cablebag keeps that token on this PC, encrypted, only when Remember the unlock on this PC allows it, and with Windows Hello it confirms it is you before using it. Signing out ends the session on the server.
 
 A secret that needs more than a click opens a window **Open <name>**: a **Reason** when Secret Server asks why you need it, a **Ticket number** if your organisation uses them, the **DoubleLock password** for a DoubleLocked secret. A secret that requires check-out is checked out to you when you use it ("nobody else can use it until it is checked in"); Cablebag checks it in when you sign out, and you can check it in earlier under Settings, Credential sources.
 
 Not offered, on purpose: Windows integrated sign-in to Secret Server, single sign-on to its API, and requesting access to a secret that needs approval. For those, use Secret Server itself; Cablebag says so when it runs into one.
+
+## Proton Pass
+
+A Proton Pass source reads your logins through **pass-cli**, Proton's own command-line tool (`pass-cli.exe` on Windows, from proton.me/pass/download). pass-cli keeps its own sign-in on this PC, through your web browser; Cablebag never sees your Proton password and only reads.
+
+- **Where pass-cli is**: empty when it is on the PATH, otherwise the full path of `pass-cli.exe`. This is a setting of this PC only and never goes into [[Sync|Sync]]: a program path that came in from another PC would be a program another PC chose to run here.
+- **Vaults**: the names of the vaults to use, separated by commas, such as Work. Empty uses every vault.
+
+**Sign in** checks that pass-cli is signed in. When it is not, Cablebag opens `pass-cli login` in a window of its own, which signs in through your web browser; **Cancel** stops it. The list of logins (titles, user names and addresses) is loaded when the source opens; a password is read from Proton Pass only when a connection needs it, and the passwords in the list are dropped at once. With **Remember the unlock on this PC** set to **Ask every time**, **Sign out** also signs pass-cli out.
+
+When pass-cli is not found, the source says so with where to get it.
 
 ## The login picker
 
@@ -92,21 +103,25 @@ A session without a linked login still gets one: when it connects, Cablebag look
 
 The status bar shows **Vault: unlocked** or **locked** with one source, and **all open** or **1 of 2 open** with several. Its menu has **Unlock**, **Lock** or **Sign in to**, **Sign out of** and **Sync** for each source, and **Credential sources**. The search box (Ctrl+K) has the same commands.
 
+## Filling logins in web tabs
+
+The key button in a web tab's address bar fills a login from your open sources into the page: it offers the logins saved for the page's site, and fills the one you pick. Nothing is filled by itself, and a login saved for another site is only filled after you confirm the site. See [[Web tabs|Web-tabs]].
+
 ## What syncs and what never does
 
-The list of sources (names, servers, accounts and options) travels with [[Sync|Sync]], so another PC shows the same sources and only needs to unlock or sign in. What a source keeps on this PC (vault keys, refresh tokens) and every secret it hands out never sync. With more than one Vaultwarden source and sync encrypted with a vault key, Settings, Sync (Git) asks for **The vault whose key it is (choose the same one on every PC)**.
+The list of sources (names, servers, accounts and options) travels with [[Sync|Sync]], so another PC shows the same sources and only needs to unlock or sign in. What a source keeps on this PC (vault keys, refresh tokens) and every secret it hands out never sync. With more than one Vaultwarden source and sync encrypted with a vault key, Settings, Sync asks for **The vault whose key it is (choose the same one on every PC)**.
 
 Passwords a source hands out are kept in memory only while the source is open, so the [[Assistant|Assistant]] can hide them, and are dropped when it is locked or signed out.
 
 ## Passwords kept on this PC
 
-A password you type when connecting can be remembered with **Remember in the password vault** (it is saved only after the login worked). Settings, **Saved passwords** lists them, with the protocol (SSH, RDP, WINRM and so on), user and host, a **Show** button and **Forget**. They are encrypted so that only your Windows account on this PC can read them. They never go into [[Sync|Sync]], and the [[Assistant|Assistant]] never sees them.
+A password you type when connecting can be remembered with **Remember in the password vault** (it is saved only after the login worked). Settings, **Passwords on this PC** lists them, with the protocol (SSH, RDP, WINRM and so on), user and host, a **Show** button and **Forget**. They are encrypted so that only your Windows account on this PC can read them. They never go into [[Sync|Sync]], and the [[Assistant|Assistant]] never sees them.
 
 Passwords are not decoded out of other programs' files on import; Cablebag finds them in a credential source or asks once.
 
 ## Key passphrases
 
-The passphrase of an encrypted private key is asked when it is first used and can be kept; it then appears under Settings, Saved passwords as **Key passphrase**, with the same protection.
+The passphrase of an encrypted private key is asked when it is first used and can be kept; it then appears under Settings, Passwords on this PC as **Key passphrase**, with the same protection.
 
 ## Trusted servers
 

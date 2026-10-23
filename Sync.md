@@ -4,15 +4,15 @@ This page covers keeping the same sessions on every PC through a private git rep
 
 ## What syncs
 
-Folders and their folder settings, sessions, macros, SSH tunnels, Proxmox servers, WireGuard networks, credential sources (their names, servers, accounts and options, never their secrets), workspaces and the assistant's memory. The repository keeps the history of every change.
+Folders and their folder settings, sessions, macros, SSH tunnels, Proxmox servers, WireGuard networks, credential sources (their names, servers, accounts and options, never their secrets), browser profiles (their names, colours and notification choice, never their cookies), pinned sites, workspaces and the assistant's memory. The repository keeps the history of every change.
 
 ## What never syncs
 
-Passwords, private keys and token secrets: the logins kept on this PC, the Proxmox token secret, WireGuard private and preshared keys, the access token for the repository itself, and what a credential source keeps on this PC (vault keys, sign-in tokens) or hands out. They stay in your credential sources or encrypted on each PC. Settings, AI hosts, trusted servers and the assistant's log of what was sent also stay on the PC.
+Passwords, private keys and token secrets: the logins kept on this PC, the Proxmox token secret, WireGuard private and preshared keys, the access token for the repository itself, and what a credential source keeps on this PC (vault keys, sign-in tokens) or hands out. They stay in your credential sources or encrypted on each PC. The assistant's AI hosts, trusted servers and the assistant's log also stay on the PC, and so do the cookies and logins of web tabs and where pass-cli is for a Proton Pass source.
 
 ## Setting it up
 
-Settings, **Sync (Git)**:
+Settings, **Sync**:
 
 1. **Git server**: **Gitea or Forgejo**, **GitHub**, **GitLab**, or **Find out from the address**. For any other git server choose **Any other git repository (uses git on this PC)**: Cablebag then uses the git program and the sign-in it already has (Git Credential Manager or an SSH key), and the repository has to exist.
 2. **Server address** (for example `https://gitea.example.com` or `https://github.com`) and **Repository** as `owner/cablebag-sessions`. Cablebag creates it as a private repository when it does not exist. For plain git, give the **Repository address** instead.

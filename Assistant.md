@@ -16,7 +16,7 @@ Settings, **Assistant**, **Add an AI host**:
 
 ## Asking about what is on screen
 
-**Ctrl+Shift+A** shows the assistant column at the right. It talks about the tab you are in. In a terminal tab the last lines of the terminal go with your question (how many: Settings, Assistant, Limits). In a Remote Desktop or VNC tab a picture of the screen goes with it, unless you switch **Send the screen with it** off; the picture is taken from Cablebag's own window, so no other window can end up in it.
+**Ctrl+Shift+A** shows the assistant column at the right. It talks about the tab you are in. In a terminal tab the last lines of the terminal go with your question (how many: Settings, Assistant, **Limits per question**). In a Remote Desktop or VNC tab a picture of the screen goes with it, unless you switch **Send the screen with it** off; the picture is taken from Cablebag's own window, so no other window can end up in it.
 
 Each message shows what went with it under **Screen sent with it** or **Picture of the screen sent with it**. A command in an answer can be put at the prompt with **Paste at the prompt**; it runs only when you press Enter.
 
@@ -31,7 +31,7 @@ Cablebag classifies every command, not the AI. Commands that write files, run co
 Every change waits for you. A card shows the command, why, how to undo it and what kind of change it is, with:
 
 - **Run it**: once.
-- **Always "<kind>" here**: commands of that kind run on that server without asking from now on. The rules are listed under Settings, Assistant, **Always allowed**, where you can remove them.
+- **Always "<kind>" here**: commands of that kind run on that server without asking from now on. The rules are listed under Settings, Assistant, **What it may do by itself**, where **Ask again from now on** removes one.
 - **Refuse**.
 
 Dangerous commands (deleting folders, formatting disks, rebooting, stopping SSH, firewall flushes, destroying machines) always get a red card and never an Always. While a command waits for your OK, a bar above the question box says so, with **Show it**. **Stop** ends the assistant's work at any moment.
@@ -53,11 +53,11 @@ When a command needs sudo, Cablebag gives sudo the password from the vault, a sa
 
 ### Snapshots before a change in a Proxmox guest
 
-Settings, Assistant, **Proxmox guests**, **Snapshot before the first change**: **Offer it**, **Always take one** or **Don't**. The card for it has **Take it** and **Skip**. The token needs VM.Snapshot; see [[Proxmox|Proxmox]].
+Settings, Assistant, **Snapshot of a Proxmox guest before the first change**: **Offer it**, **Always take one** or **Don't**. The card for it has **Take it** and **Skip**. The token needs VM.Snapshot; see [[Proxmox|Proxmox]].
 
 ## Protected folders
 
-Right-click a folder in the tree and choose **Protect from the assistant**. In that folder every command asks first, dangerous commands are refused, and only AI hosts that may see protected folders are used. Settings, Assistant, **Protected folders** lists them; click the X there (or the folder's menu, **Protected for the assistant (click to lift)**) to lift it.
+Right-click a folder in the tree and choose **Protect from the assistant**. In that folder every command asks first, dangerous commands are refused, and only AI hosts that may see protected folders are used. Settings, Assistant, **What it may do by itself** lists them; click **Lift the protection** there (or the folder's menu, **Protected for the assistant (click to lift)**) to lift it.
 
 ## Remote Desktop and VNC actions
 
@@ -65,7 +65,7 @@ On a remote screen the assistant can click, scroll, type and press keys to do wh
 
 ## Memory
 
-The assistant remembers what it learns per connection (how a server is set up, what fixed a problem), per folder and in general, inside Cablebag, and starts each conversation with what it knows about that server. New memories show in the conversation with **Undo**. See and edit them in a session's editor under **What the assistant remembers about it**, and under Settings, Assistant, **Memory** (general notes, and **Everything the assistant remembers**), where you can also add a fact yourself. The memory travels with [[Sync|Sync]], encrypted; secrets are hidden before anything is stored.
+The assistant remembers what it learns per connection (how a server is set up, what fixed a problem), per folder and in general, inside Cablebag, and starts each conversation with what it knows about that server. New memories show in the conversation with **Undo**. See and edit them in a session's editor under **What the assistant remembers about it**, and under Settings, **Assistant memory** (general notes, and everything it remembers per server and folder, with a search), where you can also add a fact yourself. The memory travels with [[Sync|Sync]], encrypted; secrets are hidden before anything is stored.
 
 ## Secrets stay home
 
@@ -73,8 +73,8 @@ Before anything is sent, Cablebag hides the passwords it knows and text that loo
 
 ## Limits
 
-Settings, Assistant, **Limits**: Terminal lines sent with a question, Commands per question, Minutes per question, Command output it reads (KB), Memory that goes along (characters) and Conversation size (characters). Above the conversation size, older questions lose their terminal text and the oldest turns are left out, so the host does not run out of room.
+Settings, Assistant, **Limits per question** (a fold under What it may do by itself): Terminal lines sent with a question, Commands per question, Minutes per question, Command output it reads (KB), Memory that goes along (characters) and Conversation size (characters). Above the conversation size, older questions lose their terminal text and the oldest turns are left out, so the host does not run out of room.
 
 ## What was sent
 
-Settings, Assistant, **What was sent** lists every question with the screen text that went with it, every answer and every command that ran, newest first (the newest 2000 are kept). Filter it by server, host or word, **Show more** for older entries, and **Clear the log**. A conversation can also be saved as a text file from the assistant column.
+Settings, **Assistant log** lists every question with the screen text that went with it, every answer and every command that ran, newest first (the newest 2000 are kept). Filter it by server, host or word, **Show more** for older entries, and **Clear the log**. A conversation can also be saved as a text file from the assistant column.

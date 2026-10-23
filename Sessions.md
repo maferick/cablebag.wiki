@@ -18,7 +18,7 @@ Open the editor with **Ctrl+Shift+N** (new) or right-click a session in the tree
 | **VNC** | Remote screen | Remote host, Port, Login from the vault, Network, View only (no keyboard or mouse), Copy the remote clipboard to this PC |
 | **SFTP** | Remote files only | Remote host, User name, Port, Login from the vault, CyberArk PSM, Network, Private key file |
 | **FTP** | File transfer, with optional TLS | Remote host, User name, Port, Login from the vault, Encryption (None, TLS after connecting, TLS from the start), Accept a certificate no authority vouches for. Without a user name Cablebag logs in as anonymous |
-| **Browser** | Web page in a tab | Web address, Network |
+| **Browser** | Web page in a tab | Web address, Network, Browser profile, Open when Cablebag starts and keep it running. See [[Web tabs|Web-tabs]] |
 | **File or folder** | Open a path or link | File, folder or link; opens with the program Windows uses for it |
 
 Mosh, Rsh, XDMCP and AWS S3 appear only for sessions imported from MobaXterm; Cablebag cannot open them yet and says so in the editor.
@@ -38,9 +38,13 @@ The **Network** field is where a session chooses a WireGuard network; see [[Wire
 
 ### Logging in
 
-Cablebag tries, in this order: keys from an SSH agent (PuTTY Pageant or the Windows OpenSSH agent, if switched on under Settings, SSH), a key from CyberArk for a session through PSM for SSH, the session's key file, then a password. A password comes from the login linked under **Login from the vault**, from Saved passwords on this PC, from a login in an open credential source that fits the host, or is asked once; see [[Credential sources|Credential-sources]].
+Cablebag tries, in this order: keys from an SSH agent (PuTTY Pageant or the Windows OpenSSH agent, if switched on under Settings, Connections, **Keys from an agent**), a key from CyberArk for a session through PSM for SSH, the session's key file, then a password. A password comes from the login linked under **Login from the vault**, from the passwords kept on this PC, from a login in an open credential source that fits the host, or is asked once; see [[Credential sources|Credential-sources]].
 
-When an SSH connection drops (sleep, a network change, a VPN that goes away), Cablebag connects again by itself in the same terminal, after 2, 5, 10, 20 and 30 seconds and then every 30 seconds for up to ten minutes. Esc stops it. Pressing **R** in an ended terminal connects again at once. Settings, SSH, **Connect again by itself** switches this off.
+When an SSH connection drops (sleep, a network change, a VPN that goes away), Cablebag connects again by itself in the same terminal, after 2, 5, 10, 20 and 30 seconds and then every 30 seconds for up to ten minutes. Esc stops it. Pressing **R** in an ended terminal connects again at once. Settings, Connections, **Connect again by itself** switches this off.
+
+## Servers and Web
+
+The switch at the top of the sidebar shows **Servers** (the session tree) or **Web** (your web sessions and imported bookmarks on their own, with the sites you opened last on top). Folders that hold only web sessions are left out of Servers; a web page saved next to a server stays there. Pinned web sites sit on a strip at the left edge of the window. See [[Web tabs|Web-tabs]].
 
 ## Folders
 
@@ -57,6 +61,7 @@ Right-click a folder and choose **Folder settings (user, key, vault login, jump 
 - **Network (SSH, RDP, VNC, telnet, PowerShell remoting, web)**: a WireGuard network
 - **Jump hosts (SSH)**
 - **Show Linux windows on this PC (X11, SSH)**; see [[X11|X11]]
+- **Browser profile (web)**: whose cookies and logins the folder's web sessions use; see [[Web tabs|Web-tabs]]
 - **Tab colour**
 
 A subfolder can set its own values, which win over the folder above. A session's editor shows what it gets from the folder ("From the folder: ..."); fill in the field in the session to use something else. For Network, a session or subfolder can also choose **Directly from this PC** to leave a folder's network.
@@ -65,12 +70,12 @@ Folder settings travel with [[Sync|Sync]].
 
 ### Which hosts answer
 
-Settings, General, **Which hosts answer** puts a dot on each session in the tree. Only sessions in open folders are checked, and not those behind a jump host or gateway, nor sessions that go through a WireGuard network. **How to check** chooses between ping first or always the port; **Check every** sets the interval in seconds.
+Settings, Connections, **Dots in the session tree**, **Show the dots** puts a dot on each session in the tree. Only sessions in open folders are checked, and not those behind a jump host or gateway, nor sessions that go through a WireGuard network. **How to check** chooses between ping first or always the port; **How often** sets how often they are checked again.
 
 ## Tabs
 
 - **Ctrl+Tab** and **Ctrl+Shift+Tab** go to the next and previous tab; **Ctrl+Shift+W** closes the tab; **Ctrl+Shift+D** opens the same session again in a new tab.
-- The + button opens a new local terminal (**Ctrl+Shift+T**); its menu offers New session, Add a Proxmox server, the local shells, the tools and Save the open tabs as a workspace.
+- The + button opens a new local terminal (**Ctrl+Shift+T**); its menu offers New session, Add a Proxmox server, Import sessions, the local shells, the tools and Save the open tabs as a workspace.
 - Right-click a tab for **Rename tab**, **Set tab colour**, **Duplicate tab**, **Reconnect**, **Save terminal output**, **Copy all terminal output**, **Record a macro in this terminal**, and Close tab, Close tabs to the left, Close tabs to the right, Close all other tabs and Close all tabs.
 - A tab with unsaved changes (the editor) shows a dot and asks before it closes. Settings, General, **Ask before closing** asks before Cablebag closes while sessions are still connected.
 
@@ -91,4 +96,4 @@ Cablebag also remembers the tabs that were open when it closed. Settings, Genera
 
 ## Terminal settings
 
-Settings, Terminal sets the font, size (also Ctrl+plus and Ctrl+minus), colour scheme, cursor, scrollback and copy and paste behaviour (Copy as soon as text is selected, Paste with the right mouse button, Ask before pasting several lines). Settings, Highlighting colours words such as error and warning in output, with your own word lists; Settings, Logging writes every terminal to a file in a folder of your choice.
+Settings, Terminal sets the font, size (also Ctrl+plus and Ctrl+minus), colour scheme, cursor, scrollback and copy and paste behaviour (Copy as soon as text is selected, Paste with the right mouse button, Ask before pasting several lines). On the same page, **Words in colour** colours words such as error and warning in output, with your own words in a fold that opens when you use them, and **Write terminals to files** writes every terminal to a file in a folder of your choice.

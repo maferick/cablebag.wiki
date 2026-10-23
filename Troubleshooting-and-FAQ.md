@@ -2,6 +2,10 @@
 
 The problems people run into most, what to check, and how to report a problem or a security issue.
 
+## Windows or Defender warns about the installer
+
+Cablebag's installer is not signed with a code-signing certificate, so Windows SmartScreen can show "Windows protected your PC" the first time: choose **More info**, then **Run anyway**. On a work PC, Microsoft Defender or your organisation's policy may block programs without a reputation altogether; then only your IT department can allow it. Updates are different: Cablebag only installs an update that carries the Cablebag signature, from the GitHub releases page.
+
 ## Remote Desktop tabs do not open
 
 Remote Desktop needs the [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) (x64). Settings, About Cablebag shows **Remote Desktop needs .NET 8** with a Download button when it is missing. Install it and open the tab again.
@@ -58,9 +62,17 @@ The first time a Linux window arrives, Windows may show its firewall question fo
 - **CyberArk** and **Delinea Secret Server** were built from their documentation and have not yet run against a real installation. If a sign-in, a password or a PSM connection does not behave as [[Credential sources|Credential-sources]] and [[CyberArk PSM|CyberArk-PSM]] describe, please report it with the exact message and your edition and sign-in method; that is how the last details get fixed. With CyberArk single sign-on, trying the CyberArk or LDAP method with a password first separates the sign-in from the rest.
 - A login whose source is no longer set up, or that no longer exists there, is named as such in the session editor's **Login from the vault**; link another one.
 
+## A web page is signed in to the wrong account
+
+Web tabs that share a browser profile share their cookies, so a second tenant's page shows the first tenant's account. Give each tenant or account a browser profile of its own (Settings, Web tabs, **New browser profile**) and choose it in the session or its folder. To try once, click the profile's name in the address bar and open the page in another profile or privately. See [[Web tabs|Web-tabs]].
+
+## Notifications from web tabs do not show
+
+Check, in this order: Settings, Web tabs, **Notifications from web tabs**; the profile's **Show notifications from its web tabs**; and Windows' own notification settings and do not disturb. A page only notifies while its tab is open: pin the site, or set its session to **Open when Cablebag starts and keep it running**, so it keeps running in the background.
+
 ## The assistant does nothing
 
-It needs an AI host: Settings, Assistant, **Add an AI host**, then **Save and test**. If the test fails, check the address of the API (usually ending in `/v1`) and the key. Settings, Assistant, **What was sent** shows every request and error.
+It needs an AI host: Settings, Assistant, **Add an AI host**, then **Save and test**. If the test fails, check the address of the API (usually ending in `/v1`) and the key. Settings, **Assistant log** shows every request and error.
 
 ## Updates
 
@@ -70,7 +82,7 @@ Updates come only from the GitHub releases page and are installed only when they
 
 Everything is in one folder on this PC: `%APPDATA%\Cablebag`. Settings, About Cablebag shows the **Data folder** with an **Open** button. Sessions, settings, saved passwords (encrypted under your Windows account) and the assistant's memory are in `cablebag.db` there. **Back up...** and **Restore...** are on the same page; see [[Credential sources|Credential-sources]].
 
-Terminal logs, when switched on under Settings, Logging, go to the folder you chose (Documents\Cablebag logs by default).
+Terminal logs, when switched on under Settings, Terminal, **Write terminals to files**, go to the folder you chose (Documents\Cablebag logs by default).
 
 ## FAQ
 

@@ -4,7 +4,7 @@ This page is about the files pane beside every SSH tab, and the two ways to edit
 
 ## The files pane
 
-Every SSH tab can show the server's files beside the terminal. **Ctrl+Shift+E** shows or hides the pane for the tab you are in. Whether it opens when a session connects is set under Settings, General, **Remote files when an SSH session connects** (Show or Don't show); a session can choose differently in its editor under **Remote files when this session connects**.
+Every SSH tab can show the server's files beside the terminal. **Ctrl+Shift+E** shows or hides the pane for the tab you are in. Whether it opens when a session connects is set under Settings, Connections, **Remote files when an SSH session connects** (Show or Don't show); a session can choose differently in its editor under **Remote files when this session connects**.
 
 SFTP and FTP sessions open the files on their own, without a terminal.
 

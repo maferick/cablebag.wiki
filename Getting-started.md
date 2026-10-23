@@ -17,7 +17,7 @@ Cablebag keeps itself up to date. When a new version is out, the status line at 
 1. Press **Ctrl+Shift+N**, or click the + button in the tab bar and choose **New session**.
 2. In the list on the left, pick the type. They are grouped as Terminal (SSH, PowerShell remoting, Telnet, Serial, Local shell, WSL), Remote desktop (RDP, VNC), Files (SFTP, FTP) and Other (Browser, File or folder). The list also offers **Proxmox server** under Source; see [[Proxmox|Proxmox]].
 3. Fill in **Remote host**, **User name** and **Port**. The **Session name** is optional; without one the host is used. **Folder** puts the session in a folder of the tree.
-4. For SSH, choose a **Private key file** if you log in with a key, or leave it empty to log in with a password or an agent. **Login from the vault** links the session to a login in one of your credential sources (Vaultwarden or Bitwarden, CyberArk, Delinea Secret Server); see [[Credential sources|Credential-sources]].
+4. For SSH, choose a **Private key file** if you log in with a key, or leave it empty to log in with a password or an agent. **Login from the vault** links the session to a login in one of your credential sources (Vaultwarden or Bitwarden, CyberArk, Delinea Secret Server, Proton Pass); see [[Credential sources|Credential-sources]].
 5. Click **Save and open**. **Save** keeps it without connecting.
 
 The extra options are folded under the form: **SSH options and jump hosts**, **Screen, sharing and Remote Desktop options**, **PowerShell remoting options**, **Gateways**, and **Notes, tab colour and word colours**. [[Sessions|Sessions]] goes through them.
@@ -43,14 +43,15 @@ You do not need a saved session for a one-off connection. Press **Ctrl+K**, type
 
 ## Importing what you already have
 
-If you come from MobaXterm, PuTTY, KiTTY, WinSCP, the OpenSSH config file or saved `.rdp` files, let Cablebag import those sessions instead of typing them again: Settings, General, **Import sessions...** (or type Import sessions in the search box). Each source gets its own folder; importing again updates instead of duplicating. Passwords are not imported. See [[Importing from other tools|Importing-from-other-tools]].
+If you come from MobaXterm, PuTTY, KiTTY, WinSCP, the OpenSSH config file or saved `.rdp` files, let Cablebag import those sessions instead of typing them again: **Import sessions...** in the + menu next to the tabs (or type Import sessions in the search box). Your Chrome, Edge and Firefox bookmarks come in the same way, as web sessions. Each source gets its own folder; importing again updates instead of duplicating. Passwords are not imported. See [[Importing from other tools|Importing-from-other-tools]].
 
 ## Where to go next
 
 - [[Sessions|Sessions]] for folders, tabs, split view and tiling.
 - [[Remote files and editing|Remote-files-and-editing]] for the files pane beside SSH tabs.
+- [[Web tabs|Web-tabs]] for web pages: a browser profile per tenant, pinned sites and your bookmarks.
 - [[WireGuard per session|WireGuard-per-session]] if you work in several customer networks.
-- [[Credential sources|Credential-sources]] for Vaultwarden or Bitwarden, CyberArk and Delinea Secret Server, and [[CyberArk PSM|CyberArk-PSM]] for sessions through CyberArk's session manager.
+- [[Credential sources|Credential-sources]] for Vaultwarden or Bitwarden, CyberArk, Delinea Secret Server and Proton Pass, and [[CyberArk PSM|CyberArk-PSM]] for sessions through CyberArk's session manager.
 - [[PowerShell remoting|PowerShell-remoting]] for a remote PowerShell on a Windows server, and [[X11|X11]] for the windows of Linux programs on this PC.
 - [[Keyboard shortcuts|Keyboard-shortcuts]] for the full list, and [[Accessibility|Accessibility]] for keyboard and screen reader use.
 - Something wrong? **Report a problem** (Settings, About Cablebag) fills GitHub's bug form in for you; see [[Troubleshooting and FAQ|Troubleshooting-and-FAQ]].

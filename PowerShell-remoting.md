@@ -32,7 +32,7 @@ Quick connect works too: in the search box (Ctrl+K), type `winrm server` to open
 
 ## Logging in
 
-The password comes, in this order, from the login linked under **Login from the vault**, from Saved passwords on this PC, from a login in an open credential source that fits the server, or from a question with **Remember in the password vault**, which saves it only after the login worked. Settings, Saved passwords then lists it as WINRM.
+The password comes, in this order, from the login linked under **Login from the vault**, from the passwords kept on this PC, from a login in an open credential source that fits the server, or from a question with **Remember in the password vault**, which saves it only after the login worked. Settings, Passwords on this PC then lists it as WINRM.
 
 The tab shows **connecting**, **connected** or **failed** for real: PowerShell reports whether the login worked. When it fails, PowerShell's own message is shown with a plain explanation under it for the common cases (below), and **R** connects again. Typing `exit`, or the remote session dropping, ends the tab with "The remote session ended."; the tab never drops you into a local shell on this PC. Closing the tab stops PowerShell, also while it is still connecting.
 

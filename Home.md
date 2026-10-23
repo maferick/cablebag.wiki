@@ -2,7 +2,7 @@
 
 This wiki is the user guide for Cablebag: how to set it up and how to get things done with it. It follows the names you see in the app, so you can find each setting where the page says it is.
 
-Cablebag is a free remote access app for Windows 10 and 11. It puts SSH, Remote Desktop (RDP), VNC, Telnet, serial ports, SFTP and FTP, PowerShell remoting (WinRM), local shells and WSL, web pages and Proxmox consoles in tabs in one window, with remote files beside every SSH tab, logins from your credential sources (Vaultwarden or Bitwarden, CyberArk, Delinea Secret Server), session sync, and an assistant that can work on your servers. It can run WireGuard inside the app, per session, so two customers' VPNs with the same address ranges can be open at the same time. It imports your sessions from MobaXterm, PuTTY, KiTTY, WinSCP, the OpenSSH config and `.rdp` files.
+Cablebag is a free remote access app for Windows 10 and 11. It puts SSH, Remote Desktop (RDP), VNC, Telnet, serial ports, SFTP and FTP, PowerShell remoting (WinRM), local shells and WSL, web pages (with a browser profile per tenant or account) and Proxmox consoles in tabs in one window, with remote files beside every SSH tab, logins from your credential sources (Vaultwarden or Bitwarden, CyberArk, Delinea Secret Server, Proton Pass), session sync, and an assistant that can work on your servers. It can run WireGuard inside the app, per session, so two customers' VPNs with the same address ranges can be open at the same time. It imports your sessions from MobaXterm, PuTTY, KiTTY, WinSCP, the OpenSSH config and `.rdp` files.
 
 Cablebag is free to use but not open source: see the [licence](https://github.com/maferick/cablebag/blob/main/LICENSE). It runs on Windows only.
 
@@ -12,6 +12,12 @@ Cablebag is free to use but not open source: see the [licence](https://github.co
 2. [[Sessions|Sessions]]: every session type, folders that hand down settings, tabs, split view, tiling and workspaces.
 3. [[WireGuard per session|WireGuard-per-session]]: a VPN inside Cablebag, only for the sessions that choose it.
 4. [[Credential sources|Credential-sources]]: where your logins live and how they are protected.
+
+## New in 0.17 and 0.18
+
+- [[Web tabs|Web-tabs]]: browser profiles, so two Microsoft 365 tenants or two Teams can be signed in side by side, each in its own colour; the **Servers** and **Web** views of the sidebar; pinned sites with their unread counts; notifications; filling logins from your credential sources; importing your Chrome, Edge and Firefox bookmarks.
+- [[Credential sources|Credential-sources]]: **Proton Pass** as a source, through Proton's own pass-cli.
+- Settings are grouped into pages that say things once, with longer explanations behind an (i). Pages that moved: SSH, keys from an agent and the dots in the tree are on **Connections**; words in colour and writing terminals to files on **Terminal**; the assistant's memory and log have pages of their own.
 
 ## New in 0.16.0
 
@@ -25,6 +31,7 @@ Cablebag is free to use but not open source: see the [licence](https://github.co
 
 - [[Getting started|Getting-started]]
 - [[Sessions|Sessions]]
+- [[Web tabs|Web-tabs]]
 - [[PowerShell remoting|PowerShell-remoting]]
 - [[X11|X11]]
 - [[WireGuard per session|WireGuard-per-session]]

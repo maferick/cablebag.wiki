@@ -13,9 +13,9 @@ Cablebag is free to use but not open source: see the [licence](https://github.co
 3. [[WireGuard per session|WireGuard-per-session]]: a VPN inside Cablebag, only for the sessions that choose it.
 4. [[Credential sources|Credential-sources]]: where your logins live and how they are protected.
 
-## New in 0.19
+## New in 0.19 and 0.20
 
-- [[Containers|Containers]]: the containers on a server with Docker in a tab, like Portainer but inside Cablebag: grouped by compose project with where each compose file is, logs, a shell inside, and start, stop and restart.
+- [[Containers|Containers]]: the containers on a server with Docker in a tab, like Portainer but inside Cablebag: where each compose file is, logs, a shell inside, start, stop and restart; stacks of your own and templates with blanks; moving a stack to another server through the NAS both use, with a roll-back when it does not come up healthy.
 
 ## New in 0.17 and 0.18
 

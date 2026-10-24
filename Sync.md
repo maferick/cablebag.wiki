@@ -4,7 +4,7 @@ This page covers keeping the same sessions on every PC through a private git rep
 
 ## What syncs
 
-Folders and their folder settings, sessions, macros, SSH tunnels, Proxmox servers, WireGuard networks, credential sources (their names, servers, accounts and options, never their secrets), browser profiles (their names, colours and notification choice, never their cookies), pinned sites, workspaces and the assistant's memory. The repository keeps the history of every change.
+Folders and their folder settings, sessions, macros, SSH tunnels, Proxmox servers, WireGuard networks, credential sources (their names, servers, accounts and options, never their secrets), browser profiles (their names, colours and notification choice, never their cookies), pinned sites, workspaces, container templates and the assistant's memory. The repository keeps the history of every change.
 
 ## What never syncs
 

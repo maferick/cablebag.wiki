@@ -17,6 +17,7 @@ Cablebag is free to use but not open source: see the [licence](https://github.co
 
 - [[Web tabs|Web-tabs]]: browser profiles, so two Microsoft 365 tenants or two Teams can be signed in side by side, each in its own colour; the **Servers** and **Web** views of the sidebar; pinned sites with their unread counts; notifications; filling logins from your credential sources; importing your Chrome, Edge and Firefox bookmarks.
 - [[Credential sources|Credential-sources]]: **Proton Pass** as a source, through Proton's own pass-cli.
+- [[Remote files|Remote-files-and-editing]] follow the folder of the terminal; [[macros|Tools]] have blanks Cablebag asks for, can belong to one folder, and can be saved from a command you select in the terminal; a Remote Desktop Gateway can be set once for a folder.
 - Settings are grouped into pages that say things once, with longer explanations behind an (i). Pages that moved: SSH, keys from an agent and the dots in the tree are on **Connections**; words in colour and writing terminals to files on **Terminal**; the assistant's memory and log have pages of their own.
 
 ## New in 0.16.0

@@ -30,7 +30,7 @@ The **CyberArk PSM** field (SSH, SFTP and RDP) connects through CyberArk's sessi
 - **SSH options and jump hosts** (SSH): Compress traffic, Keep the connection alive when idle, Forward your SSH agent (only to servers you trust; off by default), Stay logged in after the command ends, **Show Linux windows on this PC (X11)** (see [[X11|X11]]), Terminal type reported to the server, and **Jump hosts**: one or more SSH gateways in order, each with host, user, port and an optional key file.
 - **PowerShell remoting options** (PowerShell remoting): **Endpoint on the server**, for a restricted endpoint (Just Enough Administration) or PowerShell 7 on the server; and, when the session goes through a WireGuard network, a note on its limits. See [[PowerShell remoting|PowerShell-remoting]].
 - **Screen, sharing and Remote Desktop options** (RDP): Screen size (Fit to the tab, or a fixed size), Colours, Sound; what to share with the remote computer (Clipboard, Drives, Printers, Smart cards, Serial ports, Microphone); connection options (Send Windows key combinations to the remote computer, Connect to the admin console, Network level authentication (CredSSP), Reconnect automatically after a network drop, Restricted admin mode, Remote Credential Guard, Scale the remote screen instead of resizing it, Show the remote wallpaper); Start this program instead of the desktop.
-- **Gateways** (RDP and VNC): a **Remote Desktop Gateway** (RDP only: Gateway server, Use it, Log in to the gateway) and an **SSH gateway** (SSH server, User, Port, SSH key file for the gateway): Cablebag forwards the connection over SSH.
+- **Gateways** (RDP and VNC): a **Remote Desktop Gateway** (RDP only: Gateway server, Use it, Log in to the gateway; a gateway from the folder shows in the field, and **Use it**, **Never** leaves it out for this session) and an **SSH gateway** (SSH server, User, Port, SSH key file for the gateway): Cablebag forwards the connection over SSH.
 - **Notes, tab colour and word colours**: Notes, Colour words in the output (the highlighting set for this session) and Tab colour.
 - **What the assistant remembers about it** (saved sessions only): the assistant's notes on this server, with edit and forget. See [[Assistant|Assistant]].
 
@@ -59,6 +59,7 @@ Right-click a folder and choose **Folder settings (user, key, vault login, jump 
 - **Login from the vault**
 - **CyberArk PSM (SSH, SFTP, RDP)**: connect through CyberArk's session manager; see [[CyberArk PSM|CyberArk-PSM]]
 - **Network (SSH, RDP, VNC, telnet, PowerShell remoting, web)**: a WireGuard network
+- **Remote Desktop Gateway (RDP)**: the gateway server, Always or Only when needed, and how to log in to it
 - **Jump hosts (SSH)**
 - **Show Linux windows on this PC (X11, SSH)**; see [[X11|X11]]
 - **Browser profile (web)**: whose cookies and logins the folder's web sessions use; see [[Web tabs|Web-tabs]]

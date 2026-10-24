@@ -47,10 +47,17 @@ Creates a key pair, saves it and puts it on a server in one step. See [[Credenti
 
 ## Macros
 
-Macros type text into a terminal, with pauses and waits. The **Macros** section of the sidebar lists them; right-click one for **Run in the active terminal**, **Edit**, **Duplicate** and **Delete**.
+Macros type text into a terminal, with pauses and waits. The **Macros** section of the sidebar lists them; right-click one for **Run in the active terminal**, **Run in all connected terminals**, **Edit**, **Duplicate** and **Delete**. The search box (Ctrl+K) finds them too.
 
 - Record one: right-click a terminal tab (or use the search box), **Record a macro in this terminal**, do what you want recorded, then **Stop recording and save the macro**.
-- Edit one: **Name**, **Hotkey**, and the steps: **Type** text, **Pause**, or **Wait for** text or a regular expression with a timeout. **Halve all pauses** and **Double all pauses** speed a recording up or slow it down.
+- Save a command as one: select it in a terminal, right-click (**Shift+right-click** when right-click pastes, see Settings, Terminal) and choose **Save the selected text as a macro**. The prompt in front of it (`user@host:~$`, `PS C:\>`) is left out. The same menu has **Copy**, **Paste** and **Run a macro...**.
+- Edit one: **Name**, **Hotkey**, **Show for** (every session, or only the sessions in one folder, such as one customer's), and the steps: **Type** text, **Pause**, or **Wait for** text or a regular expression with a timeout. **Halve all pauses** and **Double all pauses** speed a recording up or slow it down.
 - A macro with a hotkey is listed under Settings, Keyboard shortcuts.
+
+### Blanks
+
+Write `{{name}}` in a text step for a blank, for example `systemctl restart {{service}}`. When the macro runs, Cablebag asks for every blank once, also when it runs in several terminals at once, and offers what you filled in last time (it forgets that when Cablebag closes, as an answer may be secret). Three blanks it fills in itself, from the terminal's session: `{{host}}`, `{{user}}` and `{{session}}` (the tab's name).
+
+A blank starts with a letter and has no dots or quotes, so templates of other programs stay as they are: docker's `{{.Names}}` or a Jinja `{{ item }}` are typed as written.
 
 Macros travel with [[Sync|Sync]].

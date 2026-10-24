@@ -10,9 +10,15 @@ SFTP and FTP sessions open the files on their own, without a terminal.
 
 In the pane:
 
-- The toolbar has Parent folder, Home folder, Refresh, Upload files, Download selected, New folder, New file and Delete selected. Type a path in the box and press Enter to jump there.
+- The toolbar has Parent folder, Home folder, Refresh, **Follow the terminal's folder**, Upload files, Download selected, New folder, New file and Delete selected. Type a path in the box and press Enter to jump there.
 - **Drag files in from Explorer** to upload them into the folder you are looking at ("Drop files here to upload").
-- Right-click a file for **Edit in Cablebag**, **Open with a program on this PC**, **Download**, **Rename**, **Permissions**, **Copy path**, **Paste path into terminal** (also the middle mouse button) and **Delete**. A folder has **Open folder**.
+- Right-click a file for **Edit in Cablebag**, **Open with a program on this PC**, **Download**, **Rename**, **Permissions**, **Copy path**, **Paste path into terminal** (also the middle mouse button) and **Delete**. A folder has **Open folder** and **Go to this folder in the terminal** (types `cd` and the folder for you).
+
+## Following the terminal
+
+With **Follow the terminal's folder** on (the link button; on unless you switched it off), the files go to the folder you `cd` to in the terminal. When you browse somewhere else in the files yourself, they stay there until the terminal changes folder again.
+
+Nothing is typed into your terminal for this. After you press Enter, Cablebag asks the server on a channel of its own which folder the terminal's shell is in. That works on Linux servers; on others the button says the server does not tell. A shell that reports its folder itself (OSC 7, as some prompts do) is followed without asking. When the program in the foreground belongs to another user (after `sudo -i`), the files stay at the folder of your own shell.
 
 ## Edit in Cablebag
 

@@ -2,7 +2,7 @@
 
 This wiki is the user guide for Cablebag: how to set it up and how to get things done with it. It follows the names you see in the app, so you can find each setting where the page says it is.
 
-Cablebag is a free remote access app for Windows 10 and 11. It puts SSH, Remote Desktop (RDP), VNC, Telnet, serial ports, SFTP and FTP, PowerShell remoting (WinRM), local shells and WSL, web pages (with a browser profile per tenant or account) and Proxmox consoles in tabs in one window, with remote files beside every SSH tab, logins from your credential sources (Vaultwarden or Bitwarden, CyberArk, Delinea Secret Server, Proton Pass), session sync, and an assistant that can work on your servers. It can run WireGuard inside the app, per session, so two customers' VPNs with the same address ranges can be open at the same time. It imports your sessions from MobaXterm, PuTTY, KiTTY, WinSCP, the OpenSSH config and `.rdp` files.
+Cablebag is a free remote access app for Windows 10 and 11. It puts SSH, Remote Desktop (RDP), VNC, Telnet, serial ports, SFTP and FTP, PowerShell remoting (WinRM), local shells and WSL, web pages (with a browser profile per tenant or account), Proxmox consoles and Docker containers in tabs in one window, with remote files beside every SSH tab, logins from your credential sources (Vaultwarden or Bitwarden, CyberArk, Delinea Secret Server, Proton Pass), session sync, and an assistant that can work on your servers. It can run WireGuard inside the app, per session, so two customers' VPNs with the same address ranges can be open at the same time. It imports your sessions from MobaXterm, PuTTY, KiTTY, WinSCP, the OpenSSH config and `.rdp` files.
 
 Cablebag is free to use but not open source: see the [licence](https://github.com/maferick/cablebag/blob/main/LICENSE). It runs on Windows only.
 
@@ -12,6 +12,10 @@ Cablebag is free to use but not open source: see the [licence](https://github.co
 2. [[Sessions|Sessions]]: every session type, folders that hand down settings, tabs, split view, tiling and workspaces.
 3. [[WireGuard per session|WireGuard-per-session]]: a VPN inside Cablebag, only for the sessions that choose it.
 4. [[Credential sources|Credential-sources]]: where your logins live and how they are protected.
+
+## New in 0.19
+
+- [[Containers|Containers]]: the containers on a server with Docker in a tab, like Portainer but inside Cablebag: grouped by compose project with where each compose file is, logs, a shell inside, and start, stop and restart.
 
 ## New in 0.17 and 0.18
 
@@ -38,6 +42,7 @@ Cablebag is free to use but not open source: see the [licence](https://github.co
 - [[WireGuard per session|WireGuard-per-session]]
 - [[Remote files and editing|Remote-files-and-editing]]
 - [[Proxmox|Proxmox]]
+- [[Containers|Containers]]
 - [[Credential sources|Credential-sources]]
 - [[CyberArk PSM|CyberArk-PSM]]
 - [[Sync|Sync]]

@@ -14,7 +14,7 @@ Settings, Proxmox servers, **Add a Proxmox server** (also from New session under
 
 **Save and test** connects and reports how many virtual machines and containers it sees. When the server's certificate is not signed by a known authority, Cablebag asks you to trust it once and then shows the fingerprint under **Trusted certificate**.
 
-To remove a server, Settings, Proxmox servers, the bin icon next to it: its guests leave the tree; nothing changes on the server.
+To remove a server, right-click it in the tree and choose **Remove this Proxmox server**, or use **Remove** in its edit window or the bin icon under Settings, Proxmox servers: its guests leave the tree; nothing changes on the server.
 
 ## The API token and its roles
 
@@ -43,7 +43,7 @@ Right-click a machine:
 
 Double-click opens Remote Desktop, SSH or the console.
 
-Right-click the server itself for **Refresh**, **Open the Proxmox web interface** (in a Cablebag tab), **Shell on the node ...**, **Recent tasks** and **Edit this Proxmox server**.
+Right-click the server itself for **Refresh**, **Open the Proxmox web interface** (in a Cablebag tab), **Shell on the node ...**, **Recent tasks**, **Edit this Proxmox server** and **Remove this Proxmox server**.
 
 ## Console
 

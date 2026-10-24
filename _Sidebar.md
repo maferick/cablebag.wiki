@@ -13,6 +13,7 @@
 - [[PowerShell remoting|PowerShell-remoting]]
 - [[X11|X11]]
 - [[Proxmox|Proxmox]]
+- [[Containers|Containers]]
 - [[Remote files and editing|Remote-files-and-editing]]
 - [[Tools|Tools]]
 

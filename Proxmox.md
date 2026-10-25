@@ -37,6 +37,7 @@ Right-click a machine:
 
 - **Open with SSH** and **Open with RDP** (with the SSH user, key file and RDP user from the server's settings).
 - **Open the console** (a running machine) and **Open the console in the browser**.
+- **Containers** (a running Linux machine): its Docker containers in a tab, see [[Containers|Containers]]. It uses your saved SSH session for that address when you have one, otherwise the SSH user and key from the server's settings.
 - **Save as a session**, to keep it in the tree with options of its own.
 - **Snapshots** and **Tasks of this guest**.
 - **Start**, or **Shut down**, **Reboot** and **Force stop**.

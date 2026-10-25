@@ -19,10 +19,17 @@ The tab has an address bar with Back, Forward and Reload, the profile's name, a 
 
 A web browser keeps one set of cookies per site, so you are signed in to one Microsoft 365 tenant, one Teams or one Google account at a time. A browser profile is a set of cookies and logins of its own. Give each tenant or customer a profile and their pages can be open side by side, each signed in to its own account.
 
-- **Make one**: Settings, **Web tabs**, **New browser profile**, or **New** next to Browser profile in a session's editor. A profile has a **Name**, a **Colour of its tabs** and **Show notifications from its web tabs**.
-- **Choose one** per session, or once for a folder in its **Folder settings**, as with the WireGuard network. A session without a choice of its own uses the folder's; **Cablebag's shared profile** ends a folder's choice.
-- **Private (nothing kept once the last private tab closes)** keeps nothing: no cookies, no history.
-- **Sign out everywhere** (Settings, Web tabs, next to the profile) removes the profile's cookies and logins. Deleting a profile does the same; its sessions and folders go back to the shared profile.
+- **The profile button** in a web tab's address bar is the quickest way. It shows the tab's profile (**Default** when it has none) and offers:
+  - **Open this page in** another profile, a private window or Default, as a tab of its own;
+  - **New profile for this page...**: give it a name and the page opens in it;
+  - **Always open this session in...**: the profile this session keeps, or follow its folder again;
+  - **For the whole folder ...**: the profile of every web session in the folder.
+
+  After a choice for the session or the folder, the page opens again in that profile.
+- **A folder** in the Web view shows its profile's colour. Right-click it for **Browser profile for this folder...**. A session without a choice of its own uses its folder's; a subfolder can choose another one, or **Default** to end the choice of the folder above.
+- **A new profile** needs only a name; the folder's name is suggested, and Cablebag gives it a colour no other profile has. Change the name, colour and notifications later under Settings, **Web tabs**, **Edit**. A session's editor and a folder's settings also have the choice.
+- **Default** is Cablebag's own cookies and logins, for sessions without a profile. A **Private window** keeps nothing: no cookies, no history.
+- **Sign out everywhere** (Settings, Web tabs, next to the profile) removes the profile's cookies and logins. Deleting a profile does the same; its sessions and folders go back to Default.
 
 A profile is a separate set of cookies, not a separate person: everything still runs under your Windows account.
 
@@ -34,14 +41,14 @@ Every place a web page shows says which profile it uses:
 - the address bar and the page get a frame in that colour;
 - the session tree shows the profile next to each web session and folder.
 
-Click the profile's name in the address bar to open the same page **in another profile**, privately or in the shared one, as a tab of its own. From a sign-in page it opens the session's own address instead, so the other profile starts its own sign-in.
+From a sign-in page, **Open this page in** opens the session's own address instead, so the other profile starts its own sign-in.
 
 ## The Web view and pinned sites
 
 The switch at the top of the sidebar shows either **Servers** or **Web**.
 
 - **Servers** is the session tree without the folders that hold only web sessions, such as imported bookmarks. A web page saved with a server (a Proxmox or router admin page) stays next to that server.
-- **Web** shows your web sessions on their own: **Recent** (the last few sites you opened), then your folders. Imported bookmarks start at your own folders: Chrome's "Bookmarks" and "Bookmarks bar" levels are left out. **by site** groups them by site instead (all pages of one SharePoint together). **Find a site** searches names and addresses.
+- **Web** shows your web sessions on their own: **Recent** (the last few sites you opened), then your folders. Imported bookmarks start at your own folders: Chrome's "Bookmarks" and "Bookmarks bar" levels are left out. **by site** groups them by site instead (all pages of one SharePoint together), **by profile** per browser profile (everything of one tenant together). **Find a site** searches names and addresses.
 
 **Pinned sites** sit on a strip at the left edge of the window, one square per site with its profile's colour beside it and the unread count of its page. A click goes to the site's tab, or opens it. Drag a square to change the order. The strip only appears once something is pinned.
 
@@ -52,7 +59,7 @@ Pin a site by right-clicking it in the tree, **Pin to the strip**. A site can be
 Right-click a web session (in the tree, or on the strip):
 
 - **Open**, in its own profile (the menu says which).
-- **Open in...**: another profile, the shared one or a private tab, this once. The session keeps its own.
+- **Open in...**: another profile, Default or a private window, this once (or a new profile). The session keeps its own.
 - **Pin to the strip** or **Unpin**.
 - **Always open in...**: change the profile the session uses from now on, or follow the folder again.
 
@@ -65,7 +72,7 @@ Tabs that come back when Cablebag starts again (Settings, General, **Tabs from l
 
 ## Sleeping tabs
 
-Settings, Web tabs, **Tabs not looked at go to sleep** (Never, after 15 minutes, 30 minutes or an hour) closes the page of a tab you have not looked at for that long, to save memory. Showing the tab opens the page again where it was. Pinned sites, sessions set to keep running and private tabs (they would lose their login) never go to sleep.
+Settings, Web tabs, **Tabs not looked at go to sleep** (Never, after 15 minutes, 30 minutes or an hour) closes the page of a tab you have not looked at for that long, to save memory. Showing the tab opens the page again where it was. Pinned sites, sessions set to keep running and private windows (they would lose their login) never go to sleep.
 
 ## New tabs, pop-ups and downloads
 

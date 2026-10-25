@@ -50,6 +50,17 @@ The switch at the top of the sidebar shows **Servers** (the session tree) or **W
 
 Right-click in the tree for **New folder**, or on a folder for **New session here**. A folder's right-click menu also has **Open all sessions in this folder**, **Run a command on all its servers** (see [[Tools|Tools]]), **Rename folder**, **Folder settings**, **Protect from the assistant**, **Check which hosts answer** and **Delete folder**.
 
+### Drag and drop
+
+Drag sessions, folders and Proxmox servers around the tree:
+
+- **Into a folder**: drop it on the middle of the folder (the folder lights up). Drop it on the empty part of the tree for the top level.
+- **In your own order**: drop it on the top or bottom edge of a row of the same kind (a session on a session, a folder on a folder, a Proxmox server on a Proxmox server); a line shows where it goes. The order is kept, and goes along with [[Sync|Sync]].
+- A folder cannot go into one of its own subfolders.
+- A **Proxmox machine** dragged onto a folder stays there as a saved session (see [[Proxmox|Proxmox]]).
+
+Moving a session also works from its editor (**Folder**); the order only by dragging.
+
 ### Folder settings
 
 Right-click a folder and choose **Folder settings (user, key, vault login, jump host)**. What you fill in there is used by every session in the folder and its subfolders that has no value of its own:

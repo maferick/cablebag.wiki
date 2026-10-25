@@ -1,6 +1,6 @@
 # Tools
 
-This page describes the tools in the sidebar under Tools, and the macros under Macros. Each tool opens in a tab of its own; the search box (Ctrl+K) finds them by name too.
+This page describes the tools in the sidebar under Tools, and the macros under Macros. Each tool opens in a tab of its own; clicking it again in the list while it shows closes it and goes back to the tab you were on. The search box (Ctrl+K) finds them by name too.
 
 ## Tunnels
 

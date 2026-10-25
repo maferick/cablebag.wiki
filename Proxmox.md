@@ -42,7 +42,9 @@ Right-click a machine:
 - **Snapshots** and **Tasks of this guest**.
 - **Start**, or **Shut down**, **Reboot** and **Force stop**.
 
-Double-click opens Remote Desktop, SSH or the console.
+Double-click opens Remote Desktop, SSH or the console. Drag a machine onto a folder of the tree to keep it there as a saved session, with the SSH or RDP user from the server's settings.
+
+A Proxmox server can be dragged into a folder of the tree too (a customer's folder, for example), and dragged above or below another Proxmox server to change their order; see [[Sessions|Sessions]], Drag and drop.
 
 Right-click the server itself for **Refresh**, **Open the Proxmox web interface** (in a Cablebag tab), **Shell on the node ...**, **Recent tasks**, **Edit this Proxmox server** and **Remove this Proxmox server**.
 

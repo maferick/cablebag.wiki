@@ -15,7 +15,7 @@ Cablebag is free to use but not open source: see the [licence](https://github.co
 
 ## New in 0.19 and 0.20
 
-- [[Containers|Containers]]: the containers on a server with Docker in a tab, like Portainer but inside Cablebag: where each compose file is, logs, a shell inside, start, stop and restart; stacks of your own and templates with blanks; moving a stack to another server through the NAS both use, with a roll-back when it does not come up healthy.
+- [[Containers|Containers]]: the containers on a server with Docker in a tab, like Portainer but inside Cablebag: where each compose file is, logs, a shell inside, start, stop and restart; stacks of your own and templates with blanks; moving a stack to another server, with a roll-back when it does not come up healthy.
 
 ## New in 0.17 and 0.18
 

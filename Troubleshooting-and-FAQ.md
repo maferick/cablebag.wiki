@@ -4,7 +4,7 @@ The problems people run into most, what to check, and how to report a problem or
 
 ## Windows or Defender warns about the installer
 
-Cablebag's installer is not signed with a code-signing certificate, so Windows SmartScreen can show "Windows protected your PC" the first time: choose **More info**, then **Run anyway**. On a work PC, Microsoft Defender or your organisation's policy may block programs without a reputation altogether; then only your IT department can allow it. Updates are different: Cablebag only installs an update that carries the Cablebag signature, from the GitHub releases page.
+Cablebag's installer is not signed with a code-signing certificate yet (see the [code signing policy](https://github.com/maferick/cablebag#code-signing-policy)), so Windows SmartScreen can show "Windows protected your PC" the first time: choose **More info**, then **Run anyway**. On a work PC, Microsoft Defender or your organisation's policy may block programs without a reputation altogether; then only your IT department can allow it. Updates are different: Cablebag only installs an update that carries the Cablebag signature, from the GitHub releases page.
 
 ## Remote Desktop tabs do not open
 
@@ -86,7 +86,7 @@ Terminal logs, when switched on under Settings, Terminal, **Write terminals to f
 
 ## FAQ
 
-**Is it free?** Yes, for private and work use, on as many PCs as you like. It is not open source: you may install and use it, but not share copies, change it or build on its code. See the [licence](https://github.com/maferick/cablebag/blob/main/LICENSE). The X server that comes with it (VcXsrv) is a separate program under the GPL-3.0; see [[X11|X11]].
+**Is it free?** Yes, for private and work use, on as many PCs as you like. It is open source: you may use, copy, change and share it, as long as the licence and copyright notice stay with it. See the [MIT licence](https://github.com/maferick/cablebag/blob/main/LICENSE). The X server that comes with it (VcXsrv) is a separate program under the GPL-3.0; see [[X11|X11]].
 
 **Does it need admin rights?** No. The installer, the app and WireGuard inside it all run under your own Windows account.
 

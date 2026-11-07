@@ -4,7 +4,7 @@ This wiki is the user guide for Cablebag: how to set it up and how to get things
 
 Cablebag is a free remote access app for Windows 10 and 11. It puts SSH, Remote Desktop (RDP), VNC, Telnet, serial ports, SFTP and FTP, PowerShell remoting (WinRM), local shells and WSL, web pages (with a browser profile per tenant or account), Proxmox consoles and Docker containers in tabs in one window, with remote files beside every SSH tab, logins from your credential sources (Vaultwarden or Bitwarden, CyberArk, Delinea Secret Server, Proton Pass), session sync, and an assistant that can work on your servers. It can run WireGuard inside the app, per session, so two customers' VPNs with the same address ranges can be open at the same time. It imports your sessions from MobaXterm, PuTTY, KiTTY, WinSCP, the OpenSSH config and `.rdp` files.
 
-Cablebag is free to use but not open source: see the [licence](https://github.com/maferick/cablebag/blob/main/LICENSE). It runs on Windows only.
+Cablebag is free and open source under the [MIT licence](https://github.com/maferick/cablebag/blob/main/LICENSE). Releases are for Windows; it can also be built from source on Linux, without Remote Desktop tabs.
 
 ## Start here
 
